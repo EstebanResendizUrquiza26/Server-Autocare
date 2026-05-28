@@ -1,0 +1,240 @@
+/* ===== DASHBOARD ===== */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dash-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dash-header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+
+/* Stats */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-value.warn {
+    color: var(--amber-600);
+}
+
+.stat-sub {
+    font-size: 12px;
+    color: var(--gray-400);
+}
+
+.stat-sub.up {
+    color: var(--green-600);
+}
+
+.stat-sub.warn {
+    color: var(--amber-600);
+}
+
+
+/* Mid */
+
+.dash-mid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+
+/* Vehículos */
+
+.vehicle-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.vehicle-row:last-child {
+    border-bottom: none;
+}
+
+.vehicle-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--blue-50);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vehicle-info {
+    flex: 1;
+}
+
+.vehicle-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-900);
+}
+
+.vehicle-km {
+    font-size: 12px;
+    color: var(--gray-400);
+}
+
+
+/* Alertas */
+
+.alert-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.alert-row:last-child {
+    border-bottom: none;
+}
+
+.alert-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.dot-danger {
+    background: var(--red-400);
+}
+
+.dot-warn {
+    background: var(--amber-400);
+}
+
+.dot-ok {
+    background: var(--green-400);
+}
+
+.alert-text {
+    font-size: 13px;
+    color: var(--gray-900);
+}
+
+.alert-date {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 1px;
+}
+
+
+/* Barras */
+
+.expense-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bar-label {
+    font-size: 13px;
+    color: var(--gray-600);
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width .6s ease;
+}
+
+.bar-val {
+    font-size: 13px;
+    color: var(--gray-900);
+    font-weight: 500;
+    width: 46px;
+    text-align: right;
+}
+
+
+/* Tabla */
+
+.table thead th {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--gray-400);
+    border-bottom: 1px solid var(--gray-100);
+    padding-bottom: 10px;
+}
+
+.table td {
+    padding: 10px 0.75rem;
+    color: var(--gray-900);
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dash-mid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,129 @@
+/* ===== VEHICLES ===== */
+
+.vehicles-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-label {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-control {
+    width: 100%;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--gray-900);
+    transition: border-color .15s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(55, 138, 221, .12);
+}
+
+.vehicles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.vehicle-card {
+    padding: 0;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.vc-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vc-body {
+    padding: 18px 20px 12px;
+}
+
+.vc-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.vc-year {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-bottom: 14px;
+}
+
+.vc-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.vc-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.vc-stat-val {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.vc-stat-lbl {
+    font-size: 12px;
+    color: var(--gray-400);
+}
+
+.vc-stat-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--gray-100);
+}
+
+.vc-last {
+    font-size: 12px;
+    color: var(--gray-400);
+}
+
+.vc-actions {
+    padding: 12px 20px 16px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid var(--gray-50);
+}
+
+.btn-sm {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    border-radius: var(--radius-sm) !important;
+}

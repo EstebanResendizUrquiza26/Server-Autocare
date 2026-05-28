@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+
+  db-server:
+    image: postgres:16
+    container_name: db-server
+    environment:
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB:       autocare_ai
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  backend:
+    build: ./autocare-api-python
+    container_name: autocare-backend
+    depends_on:
+      - db-server
+    environment:
+      DB_HOST:     db-server
+      DB_PORT:     5432
+      DB_NAME:     autocare_ai
+      DB_USER:     postgres
+      DB_PASSWORD: admin123
+      PORT:        3000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./autocare-ai
+    container_name: autocare-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
