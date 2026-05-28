@@ -1,4 +1,5 @@
-const BASE_URL = 'http://localhost:3000/api'
+
+const BASE_URL = 'http://136.114.99.209:3000/api'
 
 const request = async(endpoint, options = {}) => {
     const res = await fetch(`${BASE_URL}${endpoint}`, {
